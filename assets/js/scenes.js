@@ -92,8 +92,8 @@ export class HeroScene extends View {
   }
   update(dt, t) {
     const end = this.mode === 'end';
-    this.pivot.position.y += ((Math.sin(t * 0.9) * 0.5 + (end ? -6.5 : 1.2)) - this.pivot.position.y) * 0.08;
-    const sc = end ? 0.8 : 1.25; this.chip.scale.setScalar(this.chip.scale.x + (sc - this.chip.scale.x) * 0.08);
+    this.pivot.position.y += ((Math.sin(t * 0.9) * 0.5 + (end ? -9.5 : 1.2)) - this.pivot.position.y) * 0.08;
+    const sc = end ? 0.72 : 1.05; this.chip.scale.setScalar(this.chip.scale.x + (sc - this.chip.scale.x) * 0.08);
     const mx = this.mouseIn ? this.mouse.x : Math.sin(t * .3) * .3, my = this.mouseIn ? this.mouse.y : 0;
     this.pivot.rotation.y += ((-0.6 + t * 0.12 + mx * 0.6) - this.pivot.rotation.y) * 0.04;
     this.pivot.rotation.x += ((0.45 - my * 0.3) - this.pivot.rotation.x) * 0.05;

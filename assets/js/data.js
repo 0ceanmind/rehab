@@ -4,7 +4,7 @@ export const COLLEGES = [
   { id: 'seeb', name: 'Seeb', name_ar: 'السيب', full: 'Seeb Vocational College', ar: 'الكلية المهنية بالسيب', gov: 'Muscat Governorate', gov_ar: 'محافظة مسقط', lat: 23.6272, lon: 58.2486, dx: 22, dy: -14,
     b: ['Al Hail North, Wilayat Al Seeb', 'Largest Vocational Efficiency intake for 2026–27: 270 trainees'],
     b_ar: ['الحيل الشمالية، ولاية السيب', 'أكبر استيعاب في برامج الكفاءة المهنية 2026–27: ‏270 متدرباً'] },
-  { id: 'saham', name: 'Saham', name_ar: 'صحم', full: 'Saham Vocational College', ar: 'الكلية المهنية بصحم', gov: 'North Al Batinah', gov_ar: 'محافظة شمال الباطنة', lat: 24.1392, lon: 56.8814, dx: 22, dy: 4,
+  { id: 'saham', name: 'Saham', name_ar: 'صحم', full: 'Saham Vocational College', ar: 'الكلية المهنية بصحم', gov: 'North Al Batinah', gov_ar: 'محافظة شمال الباطنة', lat: 24.1392, lon: 56.8814, dx: 20, dy: -12,
     b: ['Agricultural technology & plant production', 'Water & wastewater treatment'],
     b_ar: ['التقنية الزراعية والإنتاج النباتي', 'معالجة المياه ومياه الصرف'] },
   { id: 'shinas', name: 'Shinas', name_ar: 'شناص', full: 'Shinas Vocational College', ar: 'الكلية المهنية بشناص', gov: 'North Al Batinah', gov_ar: 'محافظة شمال الباطنة', lat: 24.74, lon: 56.46, dx: 22, dy: -8, star: true,

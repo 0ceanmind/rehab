@@ -52,10 +52,10 @@ export function buildShinasZoom(el) {
   s += `</g><g id="zlabels" style="opacity:0;transition:opacity 1s">
     <circle cx="${sx}" cy="${sy}" r="26" fill="url(#gl)"><animate attributeName="r" values="14;30;14" dur="2.6s" repeatCount="indefinite"/></circle>
     <circle cx="${sx}" cy="${sy}" r="3.2" fill="#ffb340" stroke="#fff" stroke-width="1.1"/>
-    <text x="${sx - 7}" y="${sy - 7}" text-anchor="end" style="font-size:9px;font-weight:800;fill:#ffb340;letter-spacing:.06em" data-ar="شناص">SHINAS</text>
-    ${lbl('Liwa', 'لوى', 56.56, 24.52)}${lbl('Sohar', 'صحار', 56.75, 24.33)}${lbl('Saham', 'صحم', 56.92, 24.12)}${lbl('Al Buraimi', 'البريمي', 56.0, 24.28)}${lbl('Gulf of Oman', 'بحر عُمان', 56.95, 24.85, 1)}${lbl('UAE', 'الإمارات', 56.15, 24.95)}
+    <text x="${sx + 8}" y="${sy + 3}" text-anchor="start" style="font-size:9px;font-weight:800;fill:#ffb340;letter-spacing:.06em;paint-order:stroke;stroke:#000;stroke-width:2px" data-ar="شناص">SHINAS</text>
+    ${lbl('Liwa', 'لوى', 56.56, 24.52)}${lbl('Sohar', 'صحار', 56.75, 24.33)}${lbl('Saham', 'صحم', 56.92, 24.12)}${lbl('Al Buraimi', 'البريمي', 56.0, 24.28)}${lbl('Gulf of Oman', 'بحر عُمان', 56.98, 24.98, 1)}${lbl('UAE', 'الإمارات', 56.30, 24.97, 0, 'end')}
   </g></svg>`;
-  function lbl(en, ar, lon, lat, sea) { const [x, y] = project(lon, lat); return `<text x="${x}" y="${y}" style="font-size:${sea ? 6.5 : 5.5}px;font-weight:600;fill:${sea ? '#64d2ff' : '#8e8e93'};letter-spacing:.08em;${sea ? 'font-style:italic' : ''}" data-ar="${ar}">${en.toUpperCase()}</text>`; }
+  function lbl(en, ar, lon, lat, sea, anchor = 'start') { const [x, y] = project(lon, lat); return `<text x="${x}" y="${y}" text-anchor="${anchor}" style="font-size:${sea ? 6.5 : 5.5}px;font-weight:600;fill:${sea ? '#64d2ff' : '#8e8e93'};letter-spacing:.08em;${sea ? 'font-style:italic' : ''}" data-ar="${ar}">${en.toUpperCase()}</text>`; }
   el.innerHTML = s;
   const svg = el.querySelector('svg'), labels = el.querySelector('#zlabels');
   let raf;
@@ -106,7 +106,7 @@ export function buildOrbit(el) {
     svg += `<circle r="5" fill="${p.c}" style="filter:drop-shadow(0 0 6px ${p.c})"><animateMotion dur="${2 + (i % 3) * 0.4}s" begin="${i * 0.25}s" repeatCount="indefinite" path="${d}"/></circle>`;
   });
   svg += '</svg>';
-  el.innerHTML = svg + `<div class="orb-center" style="left:${cx}px;top:${cy}px" data-tip="svc-core"><div>SVC<small data-ar="شناص">SHINAS</small></div></div>` +
+  el.innerHTML = svg + `<div class="orb-center" style="left:${cx}px;top:${cy}px" data-tip="svc-core"><img src="assets/img/brand/svc-mark.png" alt="Shinas Vocational College"></div>` +
     items.map((p, i) => `<div class="onode${i >= PROGRAMS.inner.length ? ' eff' : ''}" data-tip="prog-${i}" style="--c:${p.c};left:${pos[i][0]}px;top:${pos[i][1]}px;--d:${i * 0.4}s"><i></i><span data-ar="${p.k_ar}">${p.k}</span></div>`).join('') +
     `<div class="olegend"><span data-ar="● الدبلوم المهني">● Vocational Diploma</span><span data-ar="◌ الكفاءة المهنية">◌ Vocational Efficiency</span></div>`;
   items.forEach((p, i) => { TIPS['prog-' + i] = { k: p.tier, k_ar: p.tier_ar, t: p.k, t_ar: p.k_ar, c: p.c, b: p.b, b_ar: p.b_ar }; });
@@ -246,7 +246,7 @@ export function buildInternal(el) {
   <text class="btxt" x="115" y="165" style="fill:var(--amber);font-size:22px">6 V</text><text class="btxt" x="115" y="392" style="fill:var(--cyan);font-size:22px">3 V</text>
   <path class="iw" d="M70,180 H230 M70,370 H230"/>
   <path class="iw" id="vcBus" d="M180,220 H230 M180,330 H230 M180,220 V330 M180,275 H150"/>
-  <text class="btxt s" x="128" y="276" style="text-anchor:end;fill:var(--violet)" id="vcTxt">C1</text>
+  <text class="btxt s" x="146" y="262" style="text-anchor:end;fill:var(--violet)" id="vcTxt">C1</text>
   <text class="btxt s" x="200" y="210" style="font-size:16px">6</text><text class="btxt s" x="200" y="320" style="font-size:16px">2</text>
   <path class="blk" id="cmpA" d="M230,150 L330,200 L230,250 Z" data-tip="in-cmpA"/><text class="btxt s" x="264" y="200">TH</text>
   <path class="blk" id="cmpB" d="M230,300 L330,350 L230,400 Z" data-tip="in-cmpB"/><text class="btxt s" x="264" y="350">TR</text>
@@ -268,7 +268,7 @@ export function buildInternal(el) {
   <path class="iw" id="wDis" d="M580,476 V440 H760"/><path class="iw" d="M580,544 V620"/>
   <rect x="760" y="417" width="56" height="46" rx="12" fill="rgba(41,151,255,.15)" stroke="var(--blue)" stroke-width="2"/><text class="btxt" x="788" y="441" style="font-size:20px">7</text>
   <text class="btxt" id="q1Txt" x="660" y="520" style="font-size:20px;fill:var(--muted)">OFF</text>
-  <text class="btxt s" x="560" y="590" data-ar="التفريغ">DISCHARGE</text>
+  <text class="btxt s" x="598" y="600" style="text-anchor:start" data-ar="التفريغ">DISCHARGE</text>
   </svg>`;
   Object.assign(TIPS, {
     'in-div': { k: 'Inside the 555', k_ar: 'داخل المؤقّت 555', t: 'Voltage divider', t_ar: 'مقسّم الجهد', c: '#ffb340', b: ['Three equal 5 kΩ resistors', 'Make the ⅔ VCC (6 V) and ⅓ VCC (3 V) references'], b_ar: ['ثلاث مقاومات متساوية قيمة كل منها 5 kΩ', 'تُنشئ المرجعين ⅔ VCC (6 V) و ⅓ VCC (3 V)'] },

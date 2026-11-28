@@ -255,5 +255,7 @@ applyDoc();
 
 const start = parseInt(location.hash.slice(1)) - 1;
 go(Number.isFinite(start) && start >= 0 ? start : 0);
-setTimeout(() => { $('#hint').style.opacity = 0; }, 7000);
+const hideHint = () => { $('#hint').style.opacity = 0; $('#hint').style.pointerEvents = 'none'; };
+setTimeout(hideHint, 6000);
+addEventListener('keydown', hideHint, { once: true });
 document.fonts?.ready.then(() => { fit(); });
