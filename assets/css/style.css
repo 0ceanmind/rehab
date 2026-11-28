@@ -332,10 +332,6 @@ html[lang=ar] #partsThumb:not(.big) { right: auto; left: 70px; }
 .skill:hover::after { transform: none; }
 
 /* ================= REFERENCES ================= */
-.refs { margin-top: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 60px; }
-.refs div { font-size: 22px; color: var(--fg2); line-height: 1.35; padding-inline-start: 50px; position: relative; }
-.refs div em { position: absolute; inset-inline-start: 0; top: 0; font: 600 20px 'Mono'; font-style: normal; color: var(--blue); }
-.refs div a { color: var(--muted); text-decoration: none; word-break: break-all; font-size: 18px; display: block; }
 
 /* ================= THANKS ================= */
 #s-end .three { position: absolute; inset: 0; }
@@ -381,8 +377,6 @@ html[lang=ar] .fnode b { font-size: 30px; }
 html[lang=ar] .onode { font-size: 25px; }
 html[lang=ar] .pname { line-height: 1.3 !important; }
 html[lang=ar] #s-parts .info .prole { line-height: 1.5; }
-html[lang=ar] .refs div { font-size: 21px; line-height: 1.5; }
-html[lang=ar] .refs div a { text-align: right; }
 html[lang=ar] .clist div.on, html[lang=ar] .clist div:hover { transform: translateX(-6px); }
 html[lang=ar] .formula { justify-content: flex-end; }
 html[lang=ar] .readout span { font-size: 22px; }
